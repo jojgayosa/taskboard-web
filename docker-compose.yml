@@ -1,0 +1,11 @@
+services:
+  frontend:
+    build:
+      context: .        # ← always current folder, works everywhere
+      dockerfile: Dockerfile
+    container_name: taskboard_frontend
+    ports:
+      - "80:80"
+    extra_hosts:
+    - "host.docker.internal:host-gateway"  # ← Linux only
+    restart: unless-stopped
